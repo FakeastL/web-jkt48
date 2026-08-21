@@ -1,3 +1,8 @@
+<?php
+session_start();
+$is_logged_in = isset($_SESSION['user_id']);
+$username = $is_logged_in ? ($_SESSION['username'] ?? '') : '';
+?>
 <!DOCTYPE html>
 <html lang="id">
     <head>
@@ -26,6 +31,21 @@
                         <span class="icon-moon" style="display:none;">&#9790;</span>
                     </button>
                 </li>
+                <?php if ($is_logged_in): ?>
+                <li>
+                    <span class="user-greeting-nav">Halo, <strong><?= htmlspecialchars($username) ?></strong></span>
+                </li>
+                <li>
+                    <a href="dashboard.php" class="btn-dashboard">Dashboard</a>
+                </li>
+                <li>
+                    <a href="auth/logout.php" class="btn-logout">Logout</a>
+                </li>
+                <?php else: ?>
+                <li>
+                    <a href="login.php" class="btn-signin">Sign In</a>
+                </li>
+                <?php endif; ?>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menu">
                 <span></span>
@@ -43,8 +63,29 @@
         <!-- Member Gallery -->
         <section id="members" class="members-section">
             <h2 class="section-title">Member JKT48</h2>
+            
+            <!-- Search & Filter Controls -->
+            <div class="filter-container">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-member" placeholder="Cari nama member..." aria-label="Cari member">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="Generation 3">Gen 3</button>
+                    <button class="filter-btn" data-filter="Generation 7">Gen 7</button>
+                    <button class="filter-btn" data-filter="Generation 9">Gen 9</button>
+                    <button class="filter-btn" data-filter="Generation 12">Gen 12</button>
+                </div>
+            </div>
+
+            <p id="no-members" class="no-members-msg" style="display: none;">Member tidak ditemukan.</p>
+
             <div class="member-grid">
-                <div class="member-card">
+                <div class="member-card" data-name="Fritzy Rosemerian" data-gen="Generation 12">
                     <div class="member-img-placeholder">
                         <img src=".img/Fritzy JKT48.jpg" alt="Fritzy Rosemerian" class="member-img">
                     </div>
@@ -54,7 +95,7 @@
                         <p class="member-desc">Salah satu member populer JKT48</p>
                     </div>
                 </div>
-                <div class="member-card">
+                <div class="member-card" data-name="Zee Asadel" data-gen="Generation 7">
                     <div class="member-img-placeholder">
                         <img src=".img/Zee jkt48.jpg" alt="Zee Asadel" class="member-img">
                     </div>
@@ -64,7 +105,7 @@
                         <p class="member-desc">Member dengan kepribadian ceria</p>
                     </div>
                 </div>
-                <div class="member-card">
+                <div class="member-card" data-name="Angelina Christy" data-gen="Generation 7">
                     <div class="member-img-placeholder">
                         <img src=".img/christy jkt49.jpg" alt="Angelina Christy" class="member-img">
                     </div>
@@ -74,7 +115,7 @@
                         <p class="member-desc">Dikenal dengan suara merdu</p>
                     </div>
                 </div>
-                <div class="member-card">
+                <div class="member-card" data-name="Freya Jayawardana" data-gen="Generation 7">
                     <div class="member-img-placeholder">
                         <img src=".img/freya jkt48.jpg" alt="Freya Jayawardana" class="member-img">
                     </div>
@@ -84,7 +125,7 @@
                         <p class="member-desc">Center di banyak single</p>
                     </div>
                 </div>
-                <div class="member-card">
+                <div class="member-card" data-name="Marsha Lenathea" data-gen="Generation 9">
                     <div class="member-img-placeholder">
                         <img src=".img/Marsha jkt48.jpg" alt="Marsha Lenathea" class="member-img">
                     </div>
@@ -94,7 +135,7 @@
                         <p class="member-desc">Performer yang energik</p>
                     </div>
                 </div>
-                <div class="member-card">
+                <div class="member-card" data-name="Shania Gracia" data-gen="Generation 3">
                     <div class="member-img-placeholder">
                         <img src=".img/gracia jkt48.jpg" alt="Shania Gracia" class="member-img">
                     </div>

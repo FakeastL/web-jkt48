@@ -117,3 +117,54 @@ window.addEventListener('scroll', () => {
         nav.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.1)';
     }
 });
+
+// ===== SEARCH & FILTER MEMBER =====
+const searchInput = document.getElementById('search-member');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const memberCards = document.querySelectorAll('.member-card');
+const noMembersMsg = document.getElementById('no-members');
+
+let currentFilter = 'all';
+let currentSearch = '';
+
+function filterMembers() {
+    let visibleCount = 0;
+
+    memberCards.forEach(card => {
+        const name = (card.dataset.name || card.querySelector('h3')?.textContent || '').toLowerCase();
+        const gen = card.dataset.gen || card.querySelector('.member-gen')?.textContent || '';
+        const desc = (card.querySelector('.member-desc')?.textContent || '').toLowerCase();
+
+        const matchesFilter = (currentFilter === 'all') || (gen === currentFilter);
+        const matchesSearch = name.includes(currentSearch) || desc.includes(currentSearch);
+
+        if (matchesFilter && matchesSearch) {
+            card.style.display = 'block';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    if (noMembersMsg) {
+        noMembersMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+}
+
+if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value.toLowerCase().trim();
+        filterMembers();
+    });
+}
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        filterMembers();
+    });
+});
